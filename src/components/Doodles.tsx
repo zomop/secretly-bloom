@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { assetPath } from "@/lib/paths";
 
 type DoodleProps = {
   className?: string;
@@ -76,7 +77,7 @@ export function PixelBunny({
 }) {
   return (
     <Image
-      src="/images/bunny.png"
+      src={assetPath("/images/bunny.png")}
       alt="A cute pink pixel-art bunny"
       width={590}
       height={433}
