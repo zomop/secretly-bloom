@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --font-note: "Patrick Hand", "Caveat", cursive;
+  --font-body: "Quicksand", ui-rounded, "Trebuchet MS", sans-serif;
+  --font-glitch: "Space Mono", ui-monospace, monospace;
+
+  --color-ink: #4a3440;
+  --color-ink-soft: #7a5d6b;
+  --color-blush: #ffd9e6;
+  --color-petal: #f7a9c4;
+  --color-rose: #d9739a;
+  --color-rose-deep: #b55580;
+  --color-cream: #fffaf6;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #ffe9f0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Soft pastel desk with faint ruled paper texture around the notebook sheet. */
+.desk-background {
+  background-color: #ffe7ef;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.72), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(255, 198, 219, 0.65), transparent 44%),
+    url("/images/notebook-lines.jpg");
+  background-size: auto, auto, 560px 412px;
+  background-blend-mode: normal, multiply, soft-light;
+}
+
+/* The supplied doodled notebook photo, kept in its natural portrait ratio. */
+.notebook-sheet {
+  background-color: #faf6eb;
+  background-image:
+    linear-gradient(180deg, rgba(255, 226, 238, 0.2), rgba(255, 236, 243, 0.34)),
+    url("/images/notebook-page.jpg");
+  background-position: center top, center top;
+  background-repeat: no-repeat, repeat-y;
+  background-size: 100% 100%, 100% auto;
+}
+
+/* Torn-edge cream card that sits on the notebook page. */
+.scrapbook-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 245, 249, 0.96));
+  border: 1px solid rgba(215, 149, 174, 0.3);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 30px -12px rgba(154, 85, 114, 0.22),
+    0 2px 6px rgba(154, 85, 114, 0.08);
+}
+
+.washi-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 173, 202, 0.72) 0 7px,
+    rgba(255, 206, 222, 0.72) 7px 14px
+  );
+  box-shadow: 0 1px 2px rgba(150, 80, 110, 0.12);
+  clip-path: polygon(0 4%, 4% 0, 96% 0, 100% 5%, 98% 96%, 94% 100%, 5% 100%, 0 94%);
+}
+
+.washi-tape-mint {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(186, 226, 211, 0.75) 0 7px,
+    rgba(217, 242, 232, 0.75) 7px 14px
+  );
+}
+
+/* Little ruled lines behind the letter text. */
+.letter-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    rgba(168, 186, 206, 0.22) 35px,
+    rgba(168, 186, 206, 0.22) 36px
+  );
+}
+
+.btn-cute {
+  border: 1.5px solid rgba(198, 110, 145, 0.55);
+  background: linear-gradient(180deg, #fff6f9, #ffdce9);
+  color: #7e3d5c;
+  box-shadow: 0 4px 0 rgba(214, 133, 165, 0.35), 0 8px 18px -8px rgba(160, 83, 115, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-cute:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #fff9fb, #ffd0e2);
+  box-shadow: 0 6px 0 rgba(214, 133, 165, 0.4), 0 12px 22px -8px rgba(160, 83, 115, 0.34);
+}
+
+.btn-cute:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(214, 133, 165, 0.35);
+}
+
+.btn-cute-ghost {
+  border: 1.5px dashed rgba(198, 110, 145, 0.55);
+  background: rgba(255, 252, 253, 0.8);
+  color: #7e3d5c;
+  box-shadow: 0 3px 0 rgba(214, 133, 165, 0.2);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.btn-cute-ghost:hover {
+  transform: translateY(-2px) rotate(-0.6deg);
+  background: #fff2f7;
+}
+
+textarea::placeholder {
+  color: #b48d9e;
+  opacity: 1;
+}
+
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2.5px solid #d9739a;
+  outline-offset: 3px;
+}
+
+/* ---------- Hidden horror ending ---------- */
+.horror-scene {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(74, 12, 24, 0.3), transparent 62%),
+    #060405;
+  color: #f3e9ea;
+}
+
+.horror-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.09;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.horror-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgba(255, 255, 255, 0.025) 3px 4px
+  );
+  pointer-events: none;
+}
+
+.glitch-title {
+  font-family: var(--font-glitch);
+  letter-spacing: 0.08em;
+  text-shadow:
+    -1.5px 0 rgba(206, 32, 56, 0.8),
+    1.5px 0 rgba(240, 232, 232, 0.55);
+  animation: glitch-drift 5.5s steps(1, end) infinite;
+}
+
+@keyframes glitch-drift {
+  0%, 91%, 100% {
+    transform: translate(0, 0) skewX(0deg);
+    clip-path: inset(0 0 0 0);
+  }
+  92% {
+    transform: translate(-2px, 0) skewX(-1.5deg);
+    clip-path: inset(8% 0 62% 0);
+  }
+  94% {
+    transform: translate(2px, 0) skewX(1deg);
+    clip-path: inset(58% 0 12% 0);
+  }
+  96% {
+    transform: translate(-1px, 1px);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.horror-photo {
+  filter: contrast(1.08) saturate(0.78) brightness(0.88);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 60px rgba(120, 12, 28, 0.32),
+    0 24px 60px rgba(0, 0, 0, 0.8);
+  animation: photo-breathe 7s ease-in-out infinite;
+}
+
+@keyframes photo-breathe {
+  0%, 100% { transform: scale(1); filter: contrast(1.08) saturate(0.78) brightness(0.88); }
+  50% { transform: scale(1.012); filter: contrast(1.14) saturate(0.7) brightness(0.84); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
