@@ -38,7 +38,7 @@ body {
   background-image:
     radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.72), transparent 38%),
     radial-gradient(circle at 88% 82%, rgba(255, 198, 219, 0.65), transparent 44%),
-    url("/images/notebook-lines.jpg");
+    var(--notebook-lines);
   background-size: auto, auto, 560px 412px;
   background-blend-mode: normal, multiply, soft-light;
 }
@@ -48,7 +48,7 @@ body {
   background-color: #faf6eb;
   background-image:
     linear-gradient(180deg, rgba(255, 226, 238, 0.2), rgba(255, 236, 243, 0.34)),
-    url("/images/notebook-page.jpg");
+    var(--notebook-page);
   background-position: center top, center top;
   background-repeat: no-repeat, repeat-y;
   background-size: 100% 100%, 100% auto;

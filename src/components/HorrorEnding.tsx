@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Undo2 } from "lucide-react";
+import { assetPath } from "@/lib/paths";
 
 /** The hidden ending. The Momo photograph is used exclusively in this component. */
 export function HorrorEnding({ onGoBack }: { onGoBack: () => void }) {
@@ -53,7 +54,7 @@ export function HorrorEnding({ onGoBack }: { onGoBack: () => void }) {
           className="relative mt-7 overflow-hidden rounded-[10px] bg-black"
         >
           <Image
-            src="/images/momo.jpg"
+            src={assetPath("/images/momo.jpg")}
             alt="Momo: a unsettling figure wrapped in a white blanket with wide, staring eyes"
             width={640}
             height={853}

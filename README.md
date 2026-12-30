@@ -11,7 +11,14 @@ Cute outside. Momo inside.
 - Framer Motion + Lucide React
 - Self-hosted Google Fonts (`@fontsource`: Caveat, Patrick Hand, Quicksand, Space Mono)
 
-No database, no API keys, no server-side infrastructure — deploys cleanly to Vercel Hobby (Free).
+No database, no API keys, no server-side infrastructure — deploys cleanly to Vercel Hobby (Free) and GitHub Pages.
+
+## Deployment
+
+The site is a fully static export (`output: "export"`), so it works on any static host:
+
+- **GitHub Pages:** `.github/workflows/deploy.yml` builds with `NEXT_PUBLIC_BASE_PATH=/secretly-bloom` and publishes `out/` via `actions/deploy-pages` on every push to `main`. Enable Pages with **Settings → Pages → Build and deployment → GitHub Actions**.
+- **Vercel Hobby:** import `zomop/secretly-bloom` with the Next.js preset (no environment variables needed); production branch `main`.
 
 ## Run locally
 

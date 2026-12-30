@@ -27,9 +27,16 @@ export const viewport: Viewport = {
   themeColor: "#ffe7ef",
 };
 
+import { BASE_PATH } from "@/lib/paths";
+
+const backgroundVars = `:root{--notebook-page:url('${BASE_PATH}/images/notebook-page.jpg');--notebook-lines:url('${BASE_PATH}/images/notebook-lines.jpg');}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: backgroundVars }} />
+      </head>
       <body className="min-h-svh antialiased">{children}</body>
     </html>
   );
