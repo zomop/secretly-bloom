@@ -4,6 +4,8 @@ A cute, handmade confession website in a pastel pink scrapbook — with a hidden
 
 Cute outside. Momo inside.
 
+**Live:** [secretly-bloom.vercel.app](https://secretly-bloom.vercel.app) · [zomop.github.io/secretly-bloom](https://zomop.github.io/secretly-bloom/)
+
 ## Stack
 
 - Next.js 16 (App Router, static prerender) + TypeScript
