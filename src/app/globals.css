@@ -189,18 +189,26 @@ button:focus-visible {
   }
 }
 
+.glitch-snap {
+  animation: glitch-snap 0.28s steps(1, end) 1;
+}
+
+@keyframes glitch-snap {
+  0% { transform: translateX(-6px) skewX(-8deg); filter: brightness(1.4); }
+  25% { transform: translateX(7px) skewX(6deg) scaleY(1.15); }
+  50% { transform: translateX(-3px) skewX(-3deg); }
+  75% { transform: translateX(2px); }
+  100% { transform: translateX(0) skewX(0deg); filter: none; }
+}
+
 .horror-photo {
-  filter: contrast(1.08) saturate(0.78) brightness(0.88);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 60px rgba(120, 12, 28, 0.32),
-    0 24px 60px rgba(0, 0, 0, 0.8);
-  animation: photo-breathe 7s ease-in-out infinite;
+  filter: contrast(1.12) saturate(0.76) brightness(0.86);
+  animation: photo-breathe 6s ease-in-out infinite;
 }
 
 @keyframes photo-breathe {
-  0%, 100% { transform: scale(1); filter: contrast(1.08) saturate(0.78) brightness(0.88); }
-  50% { transform: scale(1.012); filter: contrast(1.14) saturate(0.7) brightness(0.84); }
+  0%, 100% { transform: scale(1.02); filter: contrast(1.12) saturate(0.76) brightness(0.86); }
+  50% { transform: scale(1.055); filter: contrast(1.16) saturate(0.72) brightness(0.84); }
 }
 
 @media (prefers-reduced-motion: reduce) {

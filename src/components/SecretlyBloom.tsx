@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { classifyResponse, type EndingKind } from "@/lib/response";
+import { playHorrorSound, type HorrorSoundHandle } from "@/lib/horrorSound";
 import { FloatingDoodles } from "./Doodles";
 import { IntroPage } from "./IntroPage";
 import { ConfessionPage } from "./ConfessionPage";
@@ -15,8 +16,19 @@ export function SecretlyBloom() {
   const [stage, setStage] = useState<Stage>("intro");
   const [curious, setCurious] = useState(false);
   const [ending, setEnding] = useState<EndingKind | null>(null);
+  const [soundMuted, setSoundMuted] = useState(false);
+  const soundRef = useRef<HorrorSoundHandle | null>(null);
+
+  const stopSound = () => {
+    soundRef.current?.stop();
+    soundRef.current = null;
+  };
+
+  useEffect(() => stopSound, []);
 
   const reset = () => {
+    stopSound();
+    setSoundMuted(false);
     setStage("intro");
     setCurious(false);
     setEnding(null);
@@ -29,8 +41,24 @@ export function SecretlyBloom() {
 
   const handleSubmit = (response: string) => {
     const result = classifyResponse(response);
+    if (result === "horror") {
+      // Start audio directly inside the visitor's submit gesture so browsers
+      // allow it, before React swaps to the jumpscare scene.
+      stopSound();
+      const handle = playHorrorSound();
+      handle?.setMuted(soundMuted);
+      soundRef.current = handle;
+    }
     setEnding(result);
     setStage("ending");
+  };
+
+  const toggleSound = () => {
+    setSoundMuted((previous) => {
+      const next = !previous;
+      soundRef.current?.setMuted(next);
+      return next;
+    });
   };
 
   return (
@@ -74,7 +102,12 @@ export function SecretlyBloom() {
 
       <AnimatePresence>
         {stage === "ending" && ending === "horror" && (
-          <HorrorEnding key="horror" onGoBack={reset} />
+          <HorrorEnding
+            key="horror"
+            onGoBack={reset}
+            soundMuted={soundMuted}
+            onToggleSound={toggleSound}
+          />
         )}
       </AnimatePresence>
     </div>

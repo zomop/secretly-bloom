@@ -39,8 +39,15 @@ vi.mock("framer-motion", () => {
 });
 
 vi.mock("next/image", () => ({
-  default: ({ src, alt, priority, ...props }: Record<string, unknown>) => {
-    void priority;
+  default: ({
+    src,
+    alt,
+    priority,
+    fill,
+    sizes,
+    ...props
+  }: Record<string, unknown>) => {
+    void priority; void fill; void sizes;
     return React.createElement("img", { src, alt, ...props });
   },
 }));

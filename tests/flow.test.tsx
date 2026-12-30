@@ -1,7 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SecretlyBloom } from "../src/components/SecretlyBloom";
+import { playHorrorSound } from "../src/lib/horrorSound";
+
+const stop = vi.fn();
+const setMuted = vi.fn();
+
+vi.mock("../src/lib/horrorSound", () => ({
+  playHorrorSound: vi.fn(() => ({ stop, setMuted })),
+}));
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
 
 describe("Secretly Bloom flow", () => {
   it("shows the intro with both buttons and the pixel bunny", () => {
@@ -80,6 +92,25 @@ describe("Secretly Bloom flow", () => {
 
     await user.click(within(alert).getByRole("button", { name: /Go back/i }));
     expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole("heading", { name: /Ehh halloo/i })).toBeTruthy();
+  });
+
+  it("plays the jumpscare sound, allows muting, and stops on go back", async () => {
+    const user = userEvent.setup();
+    render(<SecretlyBloom />);
+    await user.click(screen.getByRole("button", { name: /Yess, tell me!/i }));
+    await user.type(
+      screen.getByPlaceholderText("Type your honest response here..."),
+      "najis!!{Enter}"
+    );
+
+    expect(playHorrorSound).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole("button", { name: /Mute sound/i }));
+    expect(setMuted).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("button", { name: /Unmute sound/i })).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: /Go back/i }));
+    expect(stop).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("heading", { name: /Ehh halloo/i })).toBeTruthy();
   });
 
